@@ -1,0 +1,26 @@
+{
+    "sourceFile": "resources/views/dashboard.blade.php",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 2,
+            "patches": [
+                {
+                    "date": 1756770343446,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1756770405158,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,12 +1,21 @@\n-@extends('adminlte::page')\n+<!DOCTYPE html>\n+<html lang=\"es\">\n+<head>\n+    <meta charset=\"UTF-8\">\n+    <title>Dashboard</title>\n+    <link href=\"https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css\" rel=\"stylesheet\">\n+</head>\n+<body class=\"bg-gray-100 p-6\">\n \n-@section('title', 'Dashboard')\n+    <div class=\"bg-white p-6 rounded-lg shadow-md\">\n+        <h1 class=\"text-2xl font-bold\">Bienvenido {{ Auth::user()->name }}</h1>\n+        <p class=\"mt-2\">!!!Has iniciado sesión con éxito¡¡¡</p>\n \n-@section('content_header')\n-    <h1>Dashboard</h1>\n-@stop\n+        <form method=\"POST\" action=\"{{ route('logout') }}\" class=\"mt-4\">\n+            @csrf\n+            <button class=\"bg-red-600 text-white py-2 px-4 rounded\">Cerrar sesión</button>\n+        </form>\n+    </div>\n \n-@section('content')\n-    <p>Bienvenido al panel de administración.</p>\n-@stop\n-\n+</body>\n+</html>\n"
+                },
+                {
+                    "date": 1756770720562,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,21 +1,12 @@\n-<!DOCTYPE html>\n-<html lang=\"es\">\n-<head>\n-    <meta charset=\"UTF-8\">\n-    <title>Dashboard</title>\n-    <link href=\"https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css\" rel=\"stylesheet\">\n-</head>\n-<body class=\"bg-gray-100 p-6\">\n+@extends('adminlte::page')\n \n-    <div class=\"bg-white p-6 rounded-lg shadow-md\">\n-        <h1 class=\"text-2xl font-bold\">Bienvenido {{ Auth::user()->name }}</h1>\n-        <p class=\"mt-2\">!!!Has iniciado sesión con éxito¡¡¡</p>\n+@section('title', 'Dashboard')\n \n-        <form method=\"POST\" action=\"{{ route('logout') }}\" class=\"mt-4\">\n-            @csrf\n-            <button class=\"bg-red-600 text-white py-2 px-4 rounded\">Cerrar sesión</button>\n-        </form>\n-    </div>\n+@section('content_header')\n+    <h1>Dashboard</h1>\n+@stop\n \n-</body>\n-</html>\n+@section('content')\n+    <p>Bienvenido al panel de administración.</p>\n+@stop\n+\n"
+                }
+            ],
+            "date": 1756770343446,
+            "name": "Commit-0",
+            "content": "@extends('adminlte::page')\n\n@section('title', 'Dashboard')\n\n@section('content_header')\n    <h1>Dashboard</h1>\n@stop\n\n@section('content')\n    <p>Bienvenido al panel de administración.</p>\n@stop\n\n"
+        }
+    ]
+}

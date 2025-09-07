@@ -1,0 +1,26 @@
+{
+    "sourceFile": "app/Http/Controllers/Auth/LoginController.php",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 2,
+            "patches": [
+                {
+                    "date": 1756770204621,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1756770420815,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -24,13 +24,15 @@\n      * Where to redirect users after login.\n      *\n      * @var string\n      */\n-protected function authenticated(Request $request, $user)\n-{\n-    return redirect('/dashboard');\n-}\n+    protected $redirectTo = '/home';\n \n+    /**\n+     * Create a new controller instance.\n+     *\n+     * @return void\n+     */\n     public function __construct()\n     {\n         $this->middleware('guest')->except('logout');\n         $this->middleware('auth')->only('logout');\n"
+                },
+                {
+                    "date": 1756770586486,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -24,10 +24,11 @@\n      * Where to redirect users after login.\n      *\n      * @var string\n      */\n-    protected $redirectTo = '/home';\n+protected $redirectTo = '/dashboard';\n \n+\n     /**\n      * Create a new controller instance.\n      *\n      * @return void\n"
+                }
+            ],
+            "date": 1756770204621,
+            "name": "Commit-0",
+            "content": "<?php\n\nnamespace App\\Http\\Controllers\\Auth;\n\nuse App\\Http\\Controllers\\Controller;\nuse Illuminate\\Foundation\\Auth\\AuthenticatesUsers;\n\nclass LoginController extends Controller\n{\n    /*\n    |--------------------------------------------------------------------------\n    | Login Controller\n    |--------------------------------------------------------------------------\n    |\n    | This controller handles authenticating users for the application and\n    | redirecting them to your home screen. The controller uses a trait\n    | to conveniently provide its functionality to your applications.\n    |\n    */\n\n    use AuthenticatesUsers;\n\n    /**\n     * Where to redirect users after login.\n     *\n     * @var string\n     */\nprotected function authenticated(Request $request, $user)\n{\n    return redirect('/dashboard');\n}\n\n    public function __construct()\n    {\n        $this->middleware('guest')->except('logout');\n        $this->middleware('auth')->only('logout');\n    }\n}\n"
+        }
+    ]
+}

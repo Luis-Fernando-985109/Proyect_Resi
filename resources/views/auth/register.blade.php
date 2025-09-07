@@ -1,50 +1,77 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <title>Registro</title>
-    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
-</head>
-<body class="bg-gray-100 flex items-center justify-center h-screen">
+@extends('layouts.app')
 
-<div class="w-full max-w-md bg-white rounded-lg shadow-md p-6">
-    <h2 class="text-2xl font-bold text-center mb-6">Crear Cuenta</h2>
+@section('content')
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">{{ __('Register') }}</div>
 
-    @if ($errors->any())
-        <div class="mb-4 text-red-600">
-            <ul>
-                @foreach ($errors->all() as $error)
-                    <li>⚠️ {{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-    @endif
+                <div class="card-body">
+                    <form method="POST" action="{{ route('register') }}">
+                        @csrf
 
-    <form method="POST" action="{{ route('register') }}">
-        @csrf
-        <div class="mb-4">
-            <label class="block">Nombre</label>
-            <input type="text" name="name" value="{{ old('name') }}" required class="w-full p-2 border rounded">
-        </div>
-        <div class="mb-4">
-            <label class="block">Correo</label>
-            <input type="email" name="email" value="{{ old('email') }}" required class="w-full p-2 border rounded">
-        </div>
-        <div class="mb-4">
-            <label class="block">Contraseña</label>
-            <input type="password" name="password" required class="w-full p-2 border rounded">
-        </div>
-        <div class="mb-4">
-            <label class="block">Confirmar Contraseña</label>
-            <input type="password" name="password_confirmation" required class="w-full p-2 border rounded">
-        </div>
-        <button class="w-full bg-green-600 text-white py-2 rounded">Registrarme</button>
-    </form>
+                        <div class="row mb-3">
+                            <label for="name" class="col-md-4 col-form-label text-md-end">{{ __('Name') }}</label>
 
-    <p class="mt-4 text-center">
-        ¿Ya tienes cuenta? <a href="{{ route('login') }}" class="text-indigo-600">Inicia sesión aquí</a>
-    </p>
+                            <div class="col-md-6">
+                                <input id="name" type="text" class="form-control @error('name') is-invalid @enderror" name="name" value="{{ old('name') }}" required autocomplete="name" autofocus>
+
+                                @error('name')
+                                    <span class="invalid-feedback" role="alert">
+                                        <strong>{{ $message }}</strong>
+                                    </span>
+                                @enderror
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <label for="email" class="col-md-4 col-form-label text-md-end">{{ __('Email Address') }}</label>
+
+                            <div class="col-md-6">
+                                <input id="email" type="email" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" required autocomplete="email">
+
+                                @error('email')
+                                    <span class="invalid-feedback" role="alert">
+                                        <strong>{{ $message }}</strong>
+                                    </span>
+                                @enderror
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <label for="password" class="col-md-4 col-form-label text-md-end">{{ __('Password') }}</label>
+
+                            <div class="col-md-6">
+                                <input id="password" type="password" class="form-control @error('password') is-invalid @enderror" name="password" required autocomplete="new-password">
+
+                                @error('password')
+                                    <span class="invalid-feedback" role="alert">
+                                        <strong>{{ $message }}</strong>
+                                    </span>
+                                @enderror
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <label for="password-confirm" class="col-md-4 col-form-label text-md-end">{{ __('Confirm Password') }}</label>
+
+                            <div class="col-md-6">
+                                <input id="password-confirm" type="password" class="form-control" name="password_confirmation" required autocomplete="new-password">
+                            </div>
+                        </div>
+
+                        <div class="row mb-0">
+                            <div class="col-md-6 offset-md-4">
+                                <button type="submit" class="btn btn-primary">
+                                    {{ __('Register') }}
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
-
-</body>
-</html>
+@endsection

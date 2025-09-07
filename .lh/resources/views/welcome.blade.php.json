@@ -1,0 +1,22 @@
+{
+    "sourceFile": "resources/views/welcome.blade.php",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 1,
+            "patches": [
+                {
+                    "date": 1756769165059,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1756769195468,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,25 +1,38 @@\n-@extends('adminlte::page')\n+<!DOCTYPE html>\n+<html lang=\"es\">\n+<head>\n+    <meta charset=\"utf-8\">\n+    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n+    <title>System Gamer</title>\n \n-@section('title', 'Dashboard')\n+    {{-- Bootstrap 5 --}}\n+    <link href=\"https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css\" rel=\"stylesheet\">\n+</head>\n+<body class=\"bg-primary text-white\">\n \n-@section('content_header')\n-    <h1>Dashboard</h1>\n-@stop\n+    {{-- Navbar solo con login y registro --}}\n+    <nav class=\"navbar navbar-dark bg-dark\">\n+        <div class=\"container-fluid d-flex justify-content-end\">\n+            @if (Route::has('login'))\n+                @auth\n+                    <a href=\"{{ url('/dashboard') }}\" class=\"btn btn-outline-light me-2\">Dashboard</a>\n+                @else\n+                    <a href=\"{{ route('login') }}\" class=\"btn btn-primary me-2\">Iniciar sesión</a>\n \n-@section('content')\n-    <p>Welcome to this beautiful admin panel.</p>\n-@stop\n+                    @if (Route::has('register'))\n+                        <a href=\"{{ route('register') }}\" class=\"btn btn-success\">Registro</a>\n+                    @endif\n+                @endauth\n+            @endif\n+        </div>\n+    </nav>\n \n-@section('css')\n-    {{-- Add here extra stylesheets --}}\n-    {{-- <link rel=\"stylesheet\" href=\"/css/admin_custom.css\"> --}}\n-@stop\n+    {{-- Contenido vacío en el centro --}}\n+    <div class=\"d-flex justify-content-center align-items-center vh-100\">\n+        <h1 class=\"fw-bold text-muted\">Bienvenido al sistema Gamer</h1>\n+    </div>\n \n-@section('js')\n-    <script> console.log(\"Hi, I'm using the Laravel-AdminLTE package!\"); </script>\n-@stop\n-\n     {{-- Bootstrap JS --}}\n     <script src=\"https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js\"></script>\n </body>\n </html>\n"
+                }
+            ],
+            "date": 1756769165059,
+            "name": "Commit-0",
+            "content": "@extends('adminlte::page')\n\n@section('title', 'Dashboard')\n\n@section('content_header')\n    <h1>Dashboard</h1>\n@stop\n\n@section('content')\n    <p>Welcome to this beautiful admin panel.</p>\n@stop\n\n@section('css')\n    {{-- Add here extra stylesheets --}}\n    {{-- <link rel=\"stylesheet\" href=\"/css/admin_custom.css\"> --}}\n@stop\n\n@section('js')\n    <script> console.log(\"Hi, I'm using the Laravel-AdminLTE package!\"); </script>\n@stop\n\n    {{-- Bootstrap JS --}}\n    <script src=\"https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js\"></script>\n</body>\n</html>\n"
+        }
+    ]
+}

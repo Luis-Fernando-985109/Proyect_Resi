@@ -1,0 +1,30 @@
+{
+    "sourceFile": "routes/web.php",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 3,
+            "patches": [
+                {
+                    "date": 1756770318529,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1756770410404,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -13,13 +13,14 @@\n \n Route::get('/register', [RegisterController::class, 'showRegistrationForm'])->name('register');\n Route::post('/register', [RegisterController::class, 'register']);\n \n-Route::get('/dashboard', function () {\n-    return view('dashboard');\n-})->middleware(['auth']);\n+Route::middleware('auth')->group(function () {\n+    Route::get('/dashboard', function () {\n+        return view('dashboard'); // crea esta vista\n+    })->name('dashboard');\n+});\n \n-\n Auth::routes();\n \n Route::get('/home', [App\\Http\\Controllers\\HomeController::class, 'index'])->name('home');\n \n"
+                },
+                {
+                    "date": 1756770696495,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -2,28 +2,32 @@\n \n use Illuminate\\Support\\Facades\\Route;\n use App\\Http\\Controllers\\Auth\\LoginController;\n use App\\Http\\Controllers\\Auth\\RegisterController;\n+use App\\Http\\Controllers\\HomeController;\n \n+// Página de bienvenida\n Route::get('/', function () {\n     return view('welcome');\n });\n+\n+// Rutas de login y registro\n Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');\n Route::post('/login', [LoginController::class, 'login']);\n Route::post('/logout', [LoginController::class, 'logout'])->name('logout');\n \n Route::get('/register', [RegisterController::class, 'showRegistrationForm'])->name('register');\n Route::post('/register', [RegisterController::class, 'register']);\n \n+// Rutas que requieren autenticación\n Route::middleware('auth')->group(function () {\n+\n+    // Dashboard con AdminLTE\n     Route::get('/dashboard', function () {\n-        return view('dashboard'); // crea esta vista\n+        return view('dashboard'); // crea resources/views/dashboard.blade.php\n     })->name('dashboard');\n+\n });\n \n-Auth::routes();\n-\n-Route::get('/home', [App\\Http\\Controllers\\HomeController::class, 'index'])->name('home');\n-\n-Auth::routes();\n-\n-Route::get('/home', [App\\Http\\Controllers\\HomeController::class, 'index'])->name('home');\n+// Si no usas HomeController ya no necesitas estas líneas:\n+// Auth::routes();\n+// Route::get('/home', [HomeController::class, 'index'])->name('home');\n"
+                },
+                {
+                    "date": 1757287349385,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -26,8 +26,4 @@\n         return view('dashboard'); // crea resources/views/dashboard.blade.php\n     })->name('dashboard');\n \n });\n-\n-// Si no usas HomeController ya no necesitas estas líneas:\n-// Auth::routes();\n-// Route::get('/home', [HomeController::class, 'index'])->name('home');\n"
+                }
+            ],
+            "date": 1756770318529,
+            "name": "Commit-0",
+            "content": "<?php\n\nuse Illuminate\\Support\\Facades\\Route;\nuse App\\Http\\Controllers\\Auth\\LoginController;\nuse App\\Http\\Controllers\\Auth\\RegisterController;\n\nRoute::get('/', function () {\n    return view('welcome');\n});\nRoute::get('/login', [LoginController::class, 'showLoginForm'])->name('login');\nRoute::post('/login', [LoginController::class, 'login']);\nRoute::post('/logout', [LoginController::class, 'logout'])->name('logout');\n\nRoute::get('/register', [RegisterController::class, 'showRegistrationForm'])->name('register');\nRoute::post('/register', [RegisterController::class, 'register']);\n\nRoute::get('/dashboard', function () {\n    return view('dashboard');\n})->middleware(['auth']);\n\n\nAuth::routes();\n\nRoute::get('/home', [App\\Http\\Controllers\\HomeController::class, 'index'])->name('home');\n\nAuth::routes();\n\nRoute::get('/home', [App\\Http\\Controllers\\HomeController::class, 'index'])->name('home');\n"
+        }
+    ]
+}
